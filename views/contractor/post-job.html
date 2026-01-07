@@ -1,0 +1,35 @@
+<h2>Post Job</h2>
+
+<textarea id="description" placeholder="Job Description"></textarea><br><br>
+<input id="location" placeholder="Job Location"><br><br>
+<input id="workers" type="number" placeholder="Workers Required"><br><br>
+
+<select id="workerType">
+  <option>Labour</option>
+  <option>Engineer</option>
+  <option>Mason</option>
+</select><br><br>
+
+<input id="salary" placeholder="Salary / Payment"><br><br>
+
+<button onclick="postJob()">Post Job</button>
+
+<script>
+function postJob(){
+  fetch("http://localhost:3000/contractor/post-job",{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "role":"contractor"
+    },
+    body:JSON.stringify({
+      contractor_id:localStorage.userId,
+      description:description.value,
+      location:location.value,
+      workers_required:workers.value,
+      worker_type:workerType.value,
+      salary:salary.value
+    })
+  }).then(res=>res.text()).then(alert);
+}
+</script>

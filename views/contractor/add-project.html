@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add New Project</title>
+  <link rel="stylesheet" href="../../public/css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Add New Project</h2>
+
+  <textarea id="description" placeholder="Project / Job Description"></textarea>
+
+  <input id="location" placeholder="Project Location">
+
+  <input id="workers" type="number" placeholder="Number of Workers Required">
+
+  <select id="workerType">
+    <option value="">Select Worker Type</option>
+    <option>Labour</option>
+    <option>Mason</option>
+    <option>Engineer</option>
+    <option>Carpenter</option>
+  </select>
+
+  <input id="salary" placeholder="Salary / Payment Details">
+
+  <select id="status">
+    <option value="open">Upcoming</option>
+    <option value="in-progress">In Progress</option>
+    <option value="completed">Completed</option>
+  </select>
+
+  <button onclick="addProject()">Add Project</button>
+
+  <br><br>
+  <a href="projects.html">⬅ Back to My Projects</a>
+</div>
+
+<script>
+function addProject(){
+  fetch("http://localhost:3000/contractor/post-job",{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "role":"contractor"
+    },
+    body:JSON.stringify({
+      contractor_id: localStorage.userId,
+      description: description.value,
+      location: location.value,
+      workers_required: workers.value,
+      worker_type: workerType.value,
+      salary: salary.value
+    })
+  })
+  .then(res => res.text())
+  .then(msg => {
+    alert(msg);
+    location.href = "projects.html";
+  });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!-- <!DOCTYPE html>
+<html>
+  
+  <head>
+  <link rel="stylesheet" href="public\css\style.css">
+</head>
+    
+<body>
+  <h2>Login</h2>
+  <input id="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+
+<script>
+function login(){
+  fetch("http://localhost:3000/auth/login",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body:JSON.stringify({
+      email:email.value,
+      password:password.value
+    })
+  })
+  .then(res=>res.json())
+  .then(data=>{
+    localStorage.setItem("role",data.role);
+    localStorage.setItem("userId",data.userId);
+
+    if(data.role==="contractor") location.href="/views/contractor/dashboard.html";
+    if(data.role==="worker") location.href="/views/worker/dashboard.html";
+    if(data.role==="supplier") location.href="/views/supplier/dashboard.html";
+    if(data.role==="admin") location.href="/views/admin/dashboard.html";
+  });
+}
+</script>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ConstruxFlow | Login</title>
+  <link rel="stylesheet" href="public/css/login.css">
+</head>
+<body>
+
+<div class="login-wrapper">
+  <div class="login-box">
+    <h1 class="title">Welcome Back</h1>
+    <p class="subtitle">
+      Sign in to your ConstruxFlow account to continue managing<br>
+      your projects
+    </p>
+
+    <div class="card">
+      <h3 class="card-title">Sign In</h3>
+
+      <label>Email Address</label>
+      <div class="input-group">
+        <span class="icon">✉</span>
+        <input id="email" type="email" placeholder="Enter your email">
+      </div>
+
+      <label>Password</label>
+      <div class="input-group">
+        <span class="icon">🔒</span>
+        <input id="password" type="password" placeholder="Enter your password">
+        <span class="eye">👁</span>
+      </div>
+
+      <div class="row">
+        <label class="remember">
+          <input type="checkbox"> Remember me
+        </label>
+        <a href="#" class="forgot">Forgot password?</a>
+      </div>
+
+      <button onclick="login()" class="btn-login">
+        Sign In →
+      </button>
+
+      <p class="bottom-text">
+        Don’t have an account?
+        <a href="register.html">Sign up here</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+function login(){
+  fetch("http://localhost:3000/auth/login",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body:JSON.stringify({
+      email:email.value,
+      password:password.value
+    })
+  })
+  .then(res=>res.json())
+  .then(data=>{
+    localStorage.setItem("role",data.role);
+    localStorage.setItem("userId",data.userId);
+    if(data.role==="contractor") location.href="/views/contractor/dashboard.html";
+    if(data.role==="worker") location.href="/views/worker/dashboard.html";
+    if(data.role==="supplier") location.href="/views/supplier/dashboard.html";
+    if(data.role==="admin") location.href="/views/admin/dashboard.html";
+  });
+}
+</script>
+
+</body>
+</html>

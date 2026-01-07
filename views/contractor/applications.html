@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+    <head>
+  <link rel="stylesheet" href="public\css\style.css">
+</head>
+<body>
+
+<h2>Worker Applications</h2>
+<button onclick="loadApps()">Load Applications</button>
+<ul id="list"></ul>
+
+<a href="dashboard.html">⬅ Back</a>
+
+<script>
+function loadApps(){
+  fetch("http://localhost:3000/contractor/applications/" + localStorage.userId,{
+    headers:{ "role":"contractor" }
+  })
+  .then(res=>res.json())
+  .then(data=>{
+    list.innerHTML="";
+    data.forEach(a=>{
+      list.innerHTML+=`
+        <li>
+          Worker: <b>${a.name}</b><br>
+          Job: ${a.description}<br>
+          Status: <b>${a.status}</b><br>
+          <button onclick="update(${a.application_id},'approved')">Approve</button>
+          <button onclick="update(${a.application_id},'rejected')">Reject</button>
+        </li><br>
+      `;
+    });
+  });
+}
+
+function update(id,status){
+  fetch("http://localhost:3000/contractor/application/"+id,{
+    method:"PUT",
+    headers:{
+      "Content-Type":"application/json",
+      "role":"contractor"
+    },
+    body:JSON.stringify({status})
+  })
+  .then(res=>res.text())
+  .then(alert)
+  .then(loadApps);
+}
+</script>
+
+
+</body>
+</html>

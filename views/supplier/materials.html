@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Material</title>
+  <link rel="stylesheet" href="../../public/css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Add Material</h2>
+
+<input id="material" placeholder="Material Name">
+<input id="price" placeholder="Price">
+<input id="qty" type="number" placeholder="Available Quantity">
+
+
+  <button onclick="addMaterial()">Add Material</button>
+
+  <br><br>
+  <a href="dashboard.html">⬅ Back to Dashboard</a>
+</div>
+
+<script>
+function addMaterial(){
+  fetch("http://localhost:3000/supplier/material",{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "role":"supplier"
+    },
+ body: JSON.stringify({
+  supplier_id: localStorage.userId,
+  material_name: material.value,
+  price: price.value,
+  quantity: qty.value
+})
+
+  })
+  .then(res => res.text())
+  .then(alert);
+}
+</script>
+
+</body>
+</html>

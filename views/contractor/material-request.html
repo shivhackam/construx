@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Material Request</title>
+  <link rel="stylesheet" href="../../public/css/style.css">
+</head>
+<body>
+
+<div class="container">
+<h2>Select Supplier</h2>
+<ul id="suppliers"></ul>
+
+<h2>Materials</h2>
+<ul id="materials"></ul>
+
+<a href="dashboard.html">⬅ Back</a>
+</div>
+
+<script>
+/* Load suppliers */
+fetch("http://localhost:3000/contractor/suppliers",{
+  headers:{ "role":"contractor" }
+})
+.then(res=>res.json())
+.then(data=>{
+  data.forEach(s=>{
+    suppliers.innerHTML += `
+      <li>
+        <button onclick="loadMaterials(${s.id})">${s.name}</button>
+      </li>
+    `;
+  });
+});
+
+function loadMaterials(supplierId){
+  fetch("http://localhost:3000/contractor/materials/"+supplierId,{
+    headers:{ "role":"contractor" }
+  })
+  .then(res=>res.json())
+  .then(data=>{
+    materials.innerHTML="";
+    data.forEach(m=>{
+      materials.innerHTML += `
+        <li>
+          <b>${m.material_name}</b><br>
+          Price: ${m.price}<br>
+          Available: ${m.quantity}<br>
+          <input type="number" id="q${m.id}" placeholder="Quantity">
+          <button onclick="sendRequest(${supplierId},${m.id})">
+            Request
+          </button>
+        </li><br>
+      `;
+    });
+  });
+}
+
+function sendRequest(supplierId, materialId){
+  fetch("http://localhost:3000/contractor/material-request",{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "role":"contractor"
+    },
+    body:JSON.stringify({
+      contractor_id: localStorage.userId,
+      supplier_id: supplierId,
+      material_id: materialId,
+      quantity: document.getElementById("q"+materialId).value
+    })
+  })
+  .then(res=>res.text())
+  .then(alert);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <head>
+  <link rel="stylesheet" href="public\css\style.css">
+</head>
+<body>
+
+<h2>Admin Dashboard</h2>
+
+<button onclick="loadUsers()">View All Users</button>
+
+<ul id="userList"></ul>
+
+<br>
+
+<a href="jobs.html">📄 View Jobs</a><br><br>
+<a href="materials.html">📦 View Materials</a><br><br>
+<a href="charts.html">📊 View Charts</a><br><br>
+
+<button onclick="logout()">Logout</button>
+
+
+<script>
+function loadUsers(){
+  fetch("http://localhost:3000/admin/users", {
+    headers: { "role": "admin" }
+  })
+  .then(res => res.json())
+  .then(data => {
+    userList.innerHTML = "";
+    data.forEach(u => {
+      userList.innerHTML += `
+        <li>
+          ${u.name} | ${u.email} | <b>${u.role}</b>
+          <button onclick="deleteUser(${u.id})">❌ Delete</button>
+        </li>
+      `;
+    });
+  });
+}
+
+function deleteUser(id){
+  fetch("http://localhost:3000/admin/user/" + id, {
+    method: "DELETE",
+    headers: { "role": "admin" }
+  })
+  .then(res => res.text())
+  .then(msg => {
+    alert(msg);
+    loadUsers();
+  });
+}
+
+function logout(){
+  localStorage.clear();
+  location.href="../login.html";
+}
+</script>
+
+
+</body>
+</html>

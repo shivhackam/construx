@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+  <link rel="stylesheet" href="public\css\style.css">
+</head>
+<body>
+
+<h2>All Materials</h2>
+<button onclick="loadMaterials()">Load Materials</button>
+<ul id="materialList"></ul>
+
+<br>
+<a href="dashboard.html">⬅ Back</a>
+
+<script>
+function loadMaterials(){
+  fetch("http://localhost:3000/admin/materials", {
+    headers: { "role": "admin" }
+  })
+  .then(res => res.json())
+  .then(data => {
+    materialList.innerHTML = "";
+    data.forEach(m => {
+      materialList.innerHTML += `
+        <li>
+          ${m.material_name} | ${m.price}
+        </li>
+      `;
+    });
+  });
+}
+</script>
+
+</body>
+</html>

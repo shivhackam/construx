@@ -1,0 +1,115 @@
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background:#ffffff;
+}
+
+.login-wrapper{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.login-box{
+  width:100%;
+  max-width:420px;
+  text-align:center;
+}
+
+.title{
+  font-size:26px;
+  margin-bottom:8px;
+}
+
+.subtitle{
+  font-size:14px;
+  color:#6b7280;
+  margin-bottom:25px;
+}
+
+.card{
+  background:#ffffff;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:25px;
+}
+
+.card-title{
+  margin-bottom:20px;
+  font-size:16px;
+  font-weight:600;
+}
+
+label{
+  display:block;
+  text-align:left;
+  font-size:13px;
+  margin-bottom:6px;
+  color:#374151;
+}
+
+.input-group{
+  display:flex;
+  align-items:center;
+  border:1px solid #d1d5db;
+  border-radius:8px;
+  padding:10px;
+  margin-bottom:15px;
+}
+
+.input-group input{
+  border:none;
+  outline:none;
+  flex:1;
+  font-size:14px;
+}
+
+.icon, .eye{
+  font-size:14px;
+  color:#6b7280;
+  margin-right:8px;
+}
+
+.eye{
+  margin-right:0;
+  margin-left:8px;
+}
+
+.row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:13px;
+  margin-bottom:15px;
+}
+
+.forgot{
+  color:#1f4fd8;
+  text-decoration:none;
+}
+
+.btn-login{
+  width:100%;
+  background:#1f3f7f;
+  color:white;
+  border:none;
+  padding:12px;
+  border-radius:8px;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.btn-login:hover{
+  background:#18346a;
+}
+
+.bottom-text{
+  margin-top:15px;
+  font-size:13px;
+}
+
+.bottom-text a{
+  color:#1f4fd8;
+  text-decoration:none;
+}

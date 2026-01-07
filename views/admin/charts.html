@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+    <head>
+  <link rel="stylesheet" href="public\css\style.css">
+</head>
+<body>
+
+<h2>Admin Statistics</h2>
+<button onclick="loadStats()">Load Stats</button>
+
+<ul>
+  <li>Total Users: <span id="users"></span></li>
+  <li>Total Jobs: <span id="jobs"></span></li>
+  <li>Total Materials: <span id="materials"></span></li>
+</ul>
+
+<a href="dashboard.html">⬅ Back</a>
+
+<script>
+function loadStats(){
+  fetch("http://localhost:3000/admin/stats",{
+    headers:{ "role":"admin" }
+  })
+  .then(res=>res.json())
+  .then(d=>{
+    users.innerText=d.users;
+    jobs.innerText=d.jobs;
+    materials.innerText=d.materials;
+  });
+}
+</script>
+
+</body>
+</html>

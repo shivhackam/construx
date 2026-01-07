@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+    <head>
+  <link rel="stylesheet" href="public\css\style.css">
+</head>
+<body>
+
+<h2>Available Jobs</h2>
+<button onclick="loadJobs()">Load Jobs</button>
+
+<ul id="jobList"></ul>
+
+<a href="dashboard.html">⬅ Back</a>
+
+<script>
+function loadJobs(){
+  fetch("http://localhost:3000/worker/jobs",{
+    headers:{ "role":"worker" }
+  })
+  .then(res=>res.json())
+  .then(data=>{
+    jobList.innerHTML="";
+    data.forEach(j=>{
+      jobList.innerHTML+=`
+        <li>
+          <b>${j.description}</b><br>
+          Location: ${j.location}<br>
+          Type: ${j.worker_type}<br>
+          Salary: ${j.salary}<br>
+          <button onclick="apply(${j.id})">Apply</button>
+        </li><br>
+      `;
+    });
+  });
+}
+
+function apply(jobId){
+  fetch("http://localhost:3000/worker/apply",{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "role":"worker"
+    },
+    body:JSON.stringify({
+      job_id:jobId,
+      worker_id:localStorage.userId
+    })
+  }).then(res=>res.text()).then(alert);
+}
+</script>
+
+</body>
+</html>

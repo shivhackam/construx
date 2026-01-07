@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Material Request Status</title>
+  <link rel="stylesheet" href="../../public/css/style.css">
+</head>
+<body>
+
+<div class="container">
+<h2>My Material Requests</h2>
+
+<button onclick="loadStatus()">Load Status</button>
+<ul id="list"></ul>
+
+<a href="dashboard.html">⬅ Back</a>
+</div>
+
+<script>
+function loadStatus(){
+  fetch(
+    "http://localhost:3000/contractor/material-requests/" + localStorage.userId,
+    { headers:{ "role":"contractor" } }
+  )
+  .then(res=>res.json())
+  .then(data=>{
+    list.innerHTML="";
+    data.forEach(r=>{
+      list.innerHTML+=`
+        <li>
+          ${r.material_name}<br>
+          Quantity: ${r.quantity}<br>
+          Status: <b>${r.status}</b>
+        </li><br>
+      `;
+    });
+  });
+}
+</script>
+
+</body>
+</html>

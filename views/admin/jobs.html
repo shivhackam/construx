@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+  <link rel="stylesheet" href="public\css\style.css">
+</head>
+<body>
+
+<h2>All Jobs</h2>
+<button onclick="loadJobs()">Load Jobs</button>
+<ul id="jobList"></ul>
+
+<br>
+<a href="dashboard.html">⬅ Back</a>
+
+<script>
+function loadJobs(){
+  fetch("http://localhost:3000/admin/jobs", {
+    headers: { "role": "admin" }
+  })
+  .then(res => res.json())
+  .then(data => {
+    jobList.innerHTML = "";
+    data.forEach(j => {
+      jobList.innerHTML += `
+        <li>
+          ${j.description} | ${j.location} | ${j.worker_type} | ${j.salary}
+        </li>
+      `;
+    });
+  });
+}
+</script>
+
+</body>
+</html>

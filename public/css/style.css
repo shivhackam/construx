@@ -1,0 +1,177 @@
+/* ===== Global Reset ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== Base Styles ===== */
+body {
+  font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+  background: #F5F7FA;
+  color: #111827;
+  min-height: 100vh;
+}
+
+/* ===== Headings ===== */
+h1, h2, h3 {
+  color: #1F2937;
+  font-weight: 600;
+}
+
+h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* ===== Main Container / Card ===== */
+.container {
+  background: #FFFFFF;
+  width: 92%;
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Forms ===== */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: 1px solid #D1D5DB;
+  font-size: 14px;
+  background: #FFFFFF;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #1F4FD8;
+  box-shadow: 0 0 0 2px rgba(31, 79, 216, 0.1);
+}
+
+textarea {
+  resize: none;
+  height: 100px;
+}
+
+/* ===== Buttons ===== */
+button {
+  padding: 12px 18px;
+  background: #1F4FD8;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background: #1A42B8;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Secondary / small buttons inside lists */
+li button {
+  padding: 8px 14px;
+  font-size: 13px;
+  margin-right: 6px;
+}
+
+/* ===== Links ===== */
+a {
+  display: block;
+  text-align: center;
+  margin-top: 12px;
+  color: #1F4FD8;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Lists & Cards ===== */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: #F9FAFB;
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 5px solid #1F4FD8;
+}
+
+/* ===== Status Badges ===== */
+.status-open {
+  color: #B45309;
+  background: #FEF3C7;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-in-progress {
+  color: #1D4ED8;
+  background: #DBEAFE;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-completed {
+  color: #166534;
+  background: #DCFCE7;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ===== Logout Button ===== */
+.logout {
+  width: 100%;
+  background: #DC2626;
+  margin-top: 20px;
+}
+
+.logout:hover {
+  background: #B91C1C;
+}
+
+/* ===== Subtle Animation ===== */
+.container {
+  animation: fadeIn 0.4s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

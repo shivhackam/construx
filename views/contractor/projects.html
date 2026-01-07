@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Projects</title>
+  <link rel="stylesheet" href="../../public/css/style.css">
+</head>
+<body>
+
+<div class="container">
+<h2>My Projects</h2>
+
+<button onclick="loadProjects()">Load Projects</button>
+<ul id="list"></ul>
+<a href="add-project.html">
+  <button>➕ Add New Project</button>
+</a>
+
+
+<a href="dashboard.html">⬅ Back</a>
+</div>
+
+<script>
+function loadProjects(){
+  fetch(
+    "http://localhost:3000/contractor/projects/" + localStorage.userId,
+    { headers:{ "role":"contractor" } }
+  )
+  .then(res=>res.json())
+  .then(data=>{
+    list.innerHTML="";
+   data.forEach(p=>{
+  list.innerHTML += `
+    <li>
+      <b>${p.description}</b><br>
+      Status: <b>${p.status}</b><br>
+
+      <button onclick="changeStatus(${p.id},'in-progress')">In Progress</button>
+      <button onclick="changeStatus(${p.id},'completed')">Completed</button><br><br>
+
+      <a href="edit-project.html?id=${p.id}">
+        <button>Edit</button>
+      </a>
+      <button onclick="deleteProject(${p.id})">Delete</button>
+    </li><br>
+  `;
+});
+
+  });
+}
+
+
+function deleteProject(id){
+  fetch("http://localhost:3000/contractor/project/"+id,{
+    method:"DELETE",
+    headers:{ "role":"contractor" }
+  })
+  .then(res=>res.text())
+  .then(alert)
+  .then(loadProjects);
+}
+
+function changeStatus(id,status){
+  fetch("http://localhost:3000/contractor/project-status/"+id,{
+    method:"PUT",
+    headers:{
+      "Content-Type":"application/json",
+      "role":"contractor"
+    },
+    body:JSON.stringify({status})
+  })
+  .then(res=>res.text())
+  .then(alert)
+  .then(loadProjects);
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contractor Projects</title>
+  <link rel="stylesheet" href="../../public/css/style.css">
+</head>
+<body>
+
+<div class="container">
+<h2>Contractor Projects</h2>
+
+<button onclick="loadProjects()">View Projects</button>
+
+<h3>Upcoming / Ongoing</h3>
+<ul id="upcoming"></ul>
+
+<h3>Completed</h3>
+<ul id="completed"></ul>
+
+<a href="dashboard.html">⬅ Back</a>
+</div>
+
+<script>
+function loadProjects(){
+  fetch(
+    "http://localhost:3000/contractor/public-projects/" + localStorage.userId
+  )
+  .then(res=>res.json())
+  .then(data=>{
+    upcoming.innerHTML="";
+    completed.innerHTML="";
+
+    data.forEach(p=>{
+      const item = `
+        <li>
+          <b>${p.description}</b><br>
+          Location: ${p.location}<br>
+          Type: ${p.worker_type}<br>
+          Status: <b>${p.status}</b>
+        </li><br>
+      `;
+
+      if(p.status === "completed"){
+        completed.innerHTML += item;
+      } else {
+        upcoming.innerHTML += item;
+      }
+    });
+  });
+}
+</script>
+
+</body>
+</html>

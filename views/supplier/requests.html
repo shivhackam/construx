@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+    <head>
+  <link rel="stylesheet" href="public\css\style.css">
+</head>
+<body>
+
+<h2>Material Requests</h2>
+
+<button onclick="loadRequests()">Load Requests</button>
+
+<ul id="list"></ul>
+
+<br>
+<a href="dashboard.html">⬅ Back to Dashboard</a>
+
+<script>
+function loadRequests(){
+  fetch("http://localhost:3000/supplier/requests/" + localStorage.userId, {
+    headers: { "role": "supplier" }
+  })
+  .then(res => res.json())
+  .then(data => {
+    list.innerHTML = "";
+    data.forEach(r => {
+      list.innerHTML += `
+        <li>
+          <b>${r.material_name}</b> - Status: ${r.status}
+          <br>
+          <button onclick="updateRequest(${r.id}, 'accepted')">Accept</button>
+          <button onclick="updateRequest(${r.id}, 'rejected')">Reject</button>
+        </li><br>
+      `;
+    });
+  });
+}
+
+function updateRequest(id, status){
+  fetch("http://localhost:3000/supplier/request/" + id, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      "role": "supplier"
+    },
+    body: JSON.stringify({ status })
+  })
+  .then(res => res.text())
+  .then(msg => {
+    alert(msg);
+    loadRequests();
+  });
+}
+</script>
+
+</body>
+</html>

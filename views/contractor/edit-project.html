@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Project</title>
+  <link rel="stylesheet" href="../../public/css/style.css">
+</head>
+<body>
+
+<div class="container">
+<h2>Edit Project</h2>
+
+<textarea id="description"></textarea>
+<input id="location">
+<input id="workers" type="number">
+<input id="workerType">
+<input id="salary">
+
+<select id="status">
+  <option value="open">Upcoming</option>
+  <option value="in-progress">In Progress</option>
+  <option value="completed">Completed</option>
+</select>
+
+<button onclick="update()">Update</button>
+<a href="projects.html">⬅ Back</a>
+</div>
+
+<script>
+const id = new URLSearchParams(location.search).get("id");
+
+// Load data
+fetch("http://localhost:3000/contractor/project/"+id,{
+  headers:{ "role":"contractor" }
+})
+.then(res=>res.json())
+.then(p=>{
+  description.value=p.description;
+  location.value=p.location;
+  workers.value=p.workers_required;
+  workerType.value=p.worker_type;
+  salary.value=p.salary;
+  status.value=p.status;
+});
+
+// Update
+function update(){
+  fetch("http://localhost:3000/contractor/project/"+id,{
+    method:"PUT",
+    headers:{
+      "Content-Type":"application/json",
+      "role":"contractor"
+    },
+    body:JSON.stringify({
+      description:description.value,
+      location:location.value,
+      workers_required:workers.value,
+      worker_type:workerType.value,
+      salary:salary.value,
+      status:status.value
+    })
+  })
+  .then(res=>res.text())
+  .then(alert)
+  .then(()=>location.href="projects.html");
+}
+</script>
+
+</body>
+</html>
